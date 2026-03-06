@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Game Hub</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#020617;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+margin:0;
+color:#38bdf8;
+}
+
+nav button{
+margin:5px;
+padding:10px 15px;
+border:none;
+border-radius:6px;
+background:#1e293b;
+color:white;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#38bdf8;
+}
+
+#games{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.game{
+background:#1e293b;
+border-radius:10px;
+overflow:hidden;
+cursor:pointer;
+transition:0.3s;
+}
+
+.game:hover{
+transform:scale(1.05);
+}
+
+.game img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+
+.game h3{
+text-align:center;
+padding:10px;
+}
+
+#player{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:none;
+flex-direction:column;
+}
+
+#player iframe{
+flex:1;
+border:none;
+}
+
+#close{
+background:red;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🎮 Ultimate Game Hub</h1>
+
+<nav>
+<button onclick="filter('all')">All</button>
+<button onclick="filter('3d')">3D</button>
+<button onclick="filter('action')">Action</button>
+<button onclick="filter('racing')">Racing</button>
+<button onclick="filter('multiplayer')">Multiplayer</button>
+</nav>
+
+</header>
+
+<div id="games"></div>
+
+<div id="player">
+<button id="close" onclick="closeGame()">Close Game</button>
+<iframe id="gameFrame"></iframe>
+</div>
+
+<script>
+
+const games = [
+
+{
+name:"3D Car Racing",
+category:"3d racing",
+img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+url:"games/car-racing/index.html"
+},
+
+{
+name:"First Person Shooter",
+category:"3d action",
+img:"https://images.unsplash.com/photo-1542751371-adc38448a05e",
+url:"games/fps/index.html"
+},
+
+{
+name:"Parkour Runner",
+category:"3d action",
+img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+url:"games/parkour/index.html"
+},
+
+{
+name:"Open World Exploration",
+category:"3d adventure",
+img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+url:"games/openworld/index.html"
+},
+
+{
+name:"3D Survival",
+category:"3d survival",
+img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+url:"games/survival/index.html"
+},
+
+{
+name:"Block World",
+category:"3d survival",
+img:"https://images.unsplash.com/photo-1612832021023-9d1f2a444ef8",
+url:"games/blockworld/index.html"
+},
+
+{
+name:"Flight Simulator",
+category:"3d simulation",
+img:"https://images.unsplash.com/photo-1504198453319-5ce911bafcde",
+url:"games/flight/index.html"
+},
+
+{
+name:"Multiplayer Arena",
+category:"multiplayer action",
+img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+url:"games/arena/index.html"
+},
+
+{
+name:"Space Shooter",
+category:"action",
+img:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa",
+url:"games/spaceshooter/index.html"
+},
+
+{
+name:"Zombie Attack",
+category:"action",
+img:"https://images.unsplash.com/photo-1520975922203-b9c4e2c9a6c3",
+url:"games/zombie/index.html"
+}
+
+]
+
+const container = document.getElementById("games")
+
+function loadGames(list){
+
+container.innerHTML=""
+
+list.forEach(game=>{
+
+const card=document.createElement("div")
+card.className="game"
+
+card.innerHTML=`
+<img src="${game.img}">
+<h3>${game.name}</h3>
+`
+
+card.onclick=()=>openGame(game.url)
+
+container.appendChild(card)
+
+})
+
+}
+
+function filter(category){
+
+if(category==="all"){
+
+loadGames(games)
+
+}else{
+
+const filtered=games.filter(g=>g.category.includes(category))
+
+loadGames(filtered)
+
+}
+
+}
+
+function openGame(url){
+
+document.getElementById("player").style.display="flex"
+document.getElementById("gameFrame").src=url
+
+}
+
+function closeGame(){
+
+document.getElementById("player").style.display="none"
+document.getElementById("gameFrame").src=""
+
+}
+
+loadGames(games)
+
+</script>
+
+</body>
+</html>
